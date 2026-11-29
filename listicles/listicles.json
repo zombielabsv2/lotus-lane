@@ -9232,5 +9232,44 @@
       "feeling-like-a-failure",
       "burnout-recovery"
     ]
+  },
+  {
+    "date": "2026-11-29",
+    "title": "Feel Like Your Prayers Are Going Nowhere? 5 Truths About What Faith Actually Unlocks",
+    "theme": "prayer-faith",
+    "theme_name": "Prayer & Faith",
+    "image": "listicles/2026-11-29.png",
+    "items": [
+      {
+        "quote": "A powerful prayer - one that is the roar of a lion - can change anything, any situation, no matter how difficult or seemingly impossible.",
+        "source": "The New Human Revolution, Vol. 3",
+        "explanation": "When you feel completely cornered by life, this is a reminder that the force you can summon from within is bigger than any obstacle in front of you."
+      },
+      {
+        "quote": "Prayer is the courage to persevere. It is the struggle to overcome our own weakness and lack of confidence in ourselves.",
+        "source": "For Today and Tomorrow",
+        "explanation": "Prayer is not passive waiting - it is the daily act of refusing to let self-doubt be the last word on who you are."
+      },
+      {
+        "quote": "Buddhism teaches that prayer without action is just wishful thinking, and action without prayer lacks the power to break through fundamental darkness.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "If you have been working hard but still feel stuck, this is the reminder that inner conviction and outer effort have to move together."
+      },
+      {
+        "quote": "The purpose of faith is to become happy - not to become a slave to rigid rules or formalities.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "If your spiritual life has started to feel like a burden rather than a source of strength, you have permission to come back to what it was always meant to give you."
+      },
+      {
+        "quote": "Do not let your prayer become a mere formality. Infuse it with your deepest desires and your sincerest determination.",
+        "source": "For Today and Tomorrow",
+        "explanation": "Going through the motions is easy, but the moment you bring your real pain and real hope into your practice is the moment things start to shift."
+      }
+    ],
+    "struggles": [
+      "anxiety-insomnia",
+      "depression-fog",
+      "feeling-like-a-failure"
+    ]
   }
 ]
