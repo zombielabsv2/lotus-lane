@@ -9271,5 +9271,44 @@
       "depression-fog",
       "feeling-like-a-failure"
     ]
+  },
+  {
+    "date": "2026-11-30",
+    "title": "Had a Teacher Who Believed in You Before You Believed in Yourself? 5 Truths About What That Bond Was Really Doing",
+    "theme": "mentor-disciple",
+    "theme_name": "Mentor & Disciple",
+    "image": "listicles/2026-11-30.png",
+    "items": [
+      {
+        "quote": "A mentor does not exist to create followers. A mentor exists to create leaders.",
+        "source": "Discussions on Youth",
+        "explanation": "The best people in your corner are not building your loyalty - they are quietly building your independence."
+      },
+      {
+        "quote": "A disciple's mission is not to follow the mentor blindly, but to realize the mentor's vision - even surpassing the mentor.",
+        "source": "Discussions on Youth",
+        "explanation": "Honoring someone who believed in you means outgrowing what they taught you, not staying small out of reverence."
+      },
+      {
+        "quote": "The true disciple is one who carries on the mentor's spirit. Not as a copy, but as a creative continuation.",
+        "source": "The New Human Revolution, Vol. 6",
+        "explanation": "You honor your teachers not by imitating them, but by taking what they gave you and making it fully your own."
+      },
+      {
+        "quote": "The path of mentor and disciple is the path of shared struggle. It is not about hierarchy - it is about sharing the same commitment, the same vision, the same heart.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "The most meaningful relationships in your life are not built on status - they are built on fighting for the same things together."
+      },
+      {
+        "quote": "When the disciple truly stands up with the same spirit as the mentor, the power to change the world emerges.",
+        "source": "The New Human Revolution, Vol. 18",
+        "explanation": "Every person who ever inspired you is waiting to see you stop watching from the sidelines and finally step forward."
+      }
+    ],
+    "struggles": [
+      "overcoming-imposter-syndrome",
+      "feeling-like-a-failure",
+      "starting-over"
+    ]
   }
 ]
