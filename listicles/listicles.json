@@ -9310,5 +9310,44 @@
       "feeling-like-a-failure",
       "starting-over"
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Feel Like You're Too Young to Matter? 5 Truths About the Power You Already Have",
+    "theme": "youth",
+    "theme_name": "Youth",
+    "image": "listicles/2026-12-01.png",
+    "items": [
+      {
+        "quote": "The voice of a single young person, if it rings with truth and conviction, can change the world.",
+        "source": "The New Human Revolution, Vol. 11",
+        "explanation": "When you speak honestly from your values, even one conversation can shift the thinking of everyone around you."
+      },
+      {
+        "quote": "Youth is not a time of life - it is a state of mind. As long as you have a dream, as long as you have a fighting spirit, you are forever young.",
+        "source": "Discussions on Youth",
+        "explanation": "The energy that makes you unstoppable has nothing to do with your age and everything to do with what you refuse to give up on."
+      },
+      {
+        "quote": "Nothing is more precious than youth. Do not waste a single day. Challenge yourselves! Grow! There is no time to be idle.",
+        "source": "For Today and Tomorrow",
+        "explanation": "Every ordinary Tuesday you spend pushing a little harder is quietly building the person you will one day be proud to have become."
+      },
+      {
+        "quote": "Youth should be rebellious. They should challenge the status quo, question authority, and refuse to accept injustice.",
+        "source": "Discussions on Youth",
+        "explanation": "The discomfort you feel when something seems wrong is not a problem - it is the signal that you are exactly the person who should speak up."
+      },
+      {
+        "quote": "Be a person of substance, not merely of surface. The depth of your character will determine your influence in the world.",
+        "source": "For Today and Tomorrow",
+        "explanation": "In a world that rewards performance and polish, the person who does the quiet inner work is the one whose impact actually lasts."
+      }
+    ],
+    "struggles": [
+      "overcoming-imposter-syndrome",
+      "feeling-like-a-failure",
+      "comparison-trap"
+    ]
   }
 ]
