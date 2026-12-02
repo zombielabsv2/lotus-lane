@@ -9349,5 +9349,44 @@
       "feeling-like-a-failure",
       "comparison-trap"
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "That Relationship Is Breaking Down - 5 Truths About Why One Real Conversation Can Still Save It",
+    "theme": "dialogue",
+    "theme_name": "Dialogue",
+    "image": "listicles/2026-12-02.png",
+    "items": [
+      {
+        "quote": "Dialogue starts with listening. Truly listening - not just waiting for your turn to speak - but genuinely trying to understand another person's heart.",
+        "source": "Discussions on Youth",
+        "explanation": "Most arguments go in circles because we are preparing our rebuttal instead of actually hearing what the other person needs."
+      },
+      {
+        "quote": "When we engage in dialogue with sincerity and respect, the walls of misunderstanding crumble. Even the most hardened hearts can be opened.",
+        "source": "The New Human Revolution, Vol. 7",
+        "explanation": "That person who seems impossible to reach is not a lost cause - sincerity has a way of getting through where frustration never can."
+      },
+      {
+        "quote": "One sincere conversation can accomplish more than a hundred speeches or a thousand emails.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "All the texts and voice memos in the world cannot replace sitting down with someone and actually talking face to face."
+      },
+      {
+        "quote": "We must not fear those who are different from us. Difference is not a reason for conflict - it is an invitation for dialogue.",
+        "source": "For Today and Tomorrow",
+        "explanation": "When someone sees the world completely differently than you do, that gap is not a wall - it is the exact place a real conversation should begin."
+      },
+      {
+        "quote": "The greatest tool for peace is not weapons or technology. It is the simple act of two human beings sitting down and talking to each other.",
+        "source": "A New Era of Dialogue (Peace Proposal)",
+        "explanation": "Whether it is a family feud or a friendship on the edge, the solution has almost always been simpler than we made it."
+      }
+    ],
+    "struggles": [
+      "relationship-falling-apart",
+      "anger-you-cant-control",
+      "how-to-forgive"
+    ]
   }
 ]
