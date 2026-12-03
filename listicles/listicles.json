@@ -9388,5 +9388,44 @@
       "anger-you-cant-control",
       "how-to-forgive"
     ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Feel Like the World Is Too Broken to Fix? 5 Truths About the Peace That Starts With You",
+    "theme": "peace",
+    "theme_name": "Peace",
+    "image": "listicles/2026-12-03.png",
+    "items": [
+      {
+        "quote": "A person who can build peace within their own heart can contribute to building peace in the world.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "The small daily work of calming your own anger and fear is not separate from changing the world - it is exactly that work."
+      },
+      {
+        "quote": "The most powerful force for peace is not a government, not an army, not a treaty. It is the awakened awareness of individual human beings.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "Every time you choose understanding over reaction in a tense moment, you are exercising a force more lasting than any law."
+      },
+      {
+        "quote": "The people - the ordinary citizens of the world - are the true protagonists of peace. Not politicians, not leaders, but everyday people with the courage to connect.",
+        "source": "For Today and Tomorrow",
+        "explanation": "You do not need a title or a platform to matter - showing up honestly for the people around you is already a political act."
+      },
+      {
+        "quote": "As long as we continue to demonize others, peace will remain a dream. Peace begins the moment we recognize the humanity in every person.",
+        "source": "For Today and Tomorrow",
+        "explanation": "That person you have written off - at work, online, in your family - is the exact place where your capacity for peace is being tested right now."
+      },
+      {
+        "quote": "There is no enemy in Buddhism. There is only delusion to be overcome. When we see others as enemies, we have already lost the battle for peace.",
+        "source": "The New Human Revolution, Vol. 6",
+        "explanation": "The exhausting mental habit of sorting people into threats and allies is the conflict itself - dropping it even once is a real victory."
+      }
+    ],
+    "struggles": [
+      "anger-you-cant-control",
+      "how-to-forgive",
+      "loneliness-despite-everything"
+    ]
   }
 ]
