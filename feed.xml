@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://thelotuslane.in/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>I Got Into the PhD Program. Then I Had to Turn It Down.</title>
+      <link>https://thelotuslane.in/strips/2026-12-04.html</link>
+      <description>When a dream falls through, the grief is real and it deserves to be named — not rushed past. The idea that seasons turn without asking your permission is not a reason to feel better immediately, but it is a reason to keep writing the next line.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://thelotuslane.in/strips/2026-12-04.html</guid>
+      <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-12-04.png" type="image/png" />
+    </item>
+    <item>
       <title>Everyone Ordered Confidently and I'm Still Staring at the Menu</title>
       <link>https://thelotuslane.in/strips/2026-12-03.html</link>
       <description>Not knowing what you want isn't a character flaw — it's a starting point. You don't have to have the answer before you take the next step; sometimes the next step is how the answer finds you.</description>
@@ -397,14 +405,6 @@
       <pubDate>Wed, 12 Aug 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://thelotuslane.in/strips/2026-08-12.html</guid>
       <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-08-12.png" type="image/png" />
-    </item>
-    <item>
-      <title>I'm 55 and I Don't Know How to Be a Beginner at Anything</title>
-      <link>https://thelotuslane.in/strips/2026-08-10.html</link>
-      <description>Starting over doesn't mean you're behind — it means you're still moving. The first try is supposed to look like a sad amoeba. That's not failure; that's what version one always looks like.</description>
-      <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://thelotuslane.in/strips/2026-08-10.html</guid>
-      <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-08-10.png" type="image/png" />
     </item>
   </channel>
 </rss>
