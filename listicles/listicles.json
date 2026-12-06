@@ -9505,5 +9505,44 @@
       "loneliness-despite-everything",
       "when-grief-wont-stop"
     ]
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Still Beating Yourself Up for Not Being Further Along? 5 Truths About What Winning Actually Looks Like",
+    "theme": "victory",
+    "theme_name": "Victory",
+    "image": "listicles/2026-12-06.png",
+    "items": [
+      {
+        "quote": "True victory is not about defeating others. It is about overcoming your own weakness, your own negativity, your own despair.",
+        "source": "Discussions on Youth",
+        "explanation": "Every time you push past self-doubt or a bad mood, that is a real win - not just something to brush off."
+      },
+      {
+        "quote": "Never accept defeat. Even if you fall, even if you fail, as long as you stand up again, you have not been defeated.",
+        "source": "The New Human Revolution, Vol. 5",
+        "explanation": "The mistake, the setback, the embarrassing failure - none of it counts as losing if you get back up and keep going."
+      },
+      {
+        "quote": "In life, we are victorious when we are growing, developing, and challenging ourselves. We are defeated when we stop trying.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "You are not behind - you are only in trouble the moment you decide the effort is no longer worth making."
+      },
+      {
+        "quote": "The person who wins over themselves is the strongest of all. The greatest victory is self-mastery.",
+        "source": "For Today and Tomorrow",
+        "explanation": "Breaking a bad habit, controlling a reaction, choosing patience over anger - these are the victories that actually reshape your life."
+      },
+      {
+        "quote": "Victory in life is not determined by wealth, status, or power. It is determined by the state of your heart - whether you have lived with courage and compassion.",
+        "source": "Discussions on Youth",
+        "explanation": "On your worst financial or career day, you can still be winning in the way that holds up over an entire lifetime."
+      }
+    ],
+    "struggles": [
+      "feeling-like-a-failure",
+      "burnout-recovery",
+      "comparison-trap"
+    ]
   }
 ]
