@@ -24,8 +24,22 @@
     <itunes:category text="Religion &amp; Spirituality">
       <itunes:category text="Buddhism" />
     </itunes:category>
-    <pubDate>Fri, 04 Dec 2026 05:34:08 +0000</pubDate>
-    <lastBuildDate>Fri, 04 Dec 2026 05:34:08 +0000</lastBuildDate>
+    <pubDate>Mon, 07 Dec 2026 05:37:05 +0000</pubDate>
+    <lastBuildDate>Mon, 07 Dec 2026 05:37:05 +0000</lastBuildDate>
+    <item>
+      <title>When No One Believes You're Sick</title>
+      <link>https://thelotuslane.in/wisdom/invisible-illness.html</link>
+      <guid isPermaLink="false">https://storage.googleapis.com/lotus-lane-podcast/invisible-illness.mp3</guid>
+      <pubDate>Mon, 07 Dec 2026 05:37:03 +0000</pubDate>
+      <description>You know that feeling when you tell someone how sick you are, and you watch their face do that small thing - the polite nod, the flicker of doubt,...</description>
+      <itunes:summary>You know that feeling when you tell someone how sick you are, and you watch their face do that small thing - the polite nod, the flicker of doubt,...</itunes:summary>
+      <itunes:author>The Lotus Lane</itunes:author>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>9:07</itunes:duration>
+      <itunes:episode>128</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://storage.googleapis.com/lotus-lane-podcast/invisible-illness.mp3" length="7535660" type="audio/mpeg" />
+    </item>
     <item>
       <title>Living With Intrusive Thoughts</title>
       <link>https://thelotuslane.in/wisdom/intrusive-thoughts.html</link>
