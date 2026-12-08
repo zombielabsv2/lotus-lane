@@ -77,10 +77,12 @@ try:
 except ImportError:
     pass
 
-# TTS config — OpenAI tts-1-hd with "nova" voice (warm, natural)
-TTS_MODEL = "tts-1-hd"
-TTS_VOICE = "nova"  # warm female; alternatives: "onyx" (deep male), "shimmer" (bright female)
-TTS_SPEED = 0.95  # slightly slower for dramatic effect
+# TTS config — Gemini TTS (pipeline/gemini_tts.py), voice "Sulafat" (warm).
+# Gemini has no speed parameter; pacing goes in the style annotation.
+TTS_MODEL = "gemini-3.8-flash-tts"
+TTS_VOICE = "Sulafat"
+TTS_STYLE = "Warm and natural, at a slightly slow, deliberate pace."
+TTS_STYLE_SLOW = "Warm and natural, slow and deliberate, letting each phrase land."
 
 
 # ---------------------------------------------------------------------------
@@ -438,48 +440,20 @@ def render_cta_frame(progress):
 
 
 # ---------------------------------------------------------------------------
-# TTS Audio — OpenAI tts-1-hd
+# TTS Audio — Gemini TTS
 # ---------------------------------------------------------------------------
 
-def _log_openai_tts(chars):
-    """Record this TTS call in api_usage_log so OpenAI spend splits by app."""
-    try:
-        import sys as _s, pathlib as _p
-        _s.path.insert(0, str(_p.Path(__file__).parent.parent))
-        from usage_logger import log_usage, openai_tts_cost
-        log_usage(app="lotus_lane", action="hook_reel_tts", model=f"openai:{TTS_MODEL}",
-                  cost_usd=openai_tts_cost(TTS_MODEL, chars), metadata={"chars": chars})
-    except Exception as _e:
-        import sys as _s
-        print(f"[lotus_lane] usage_logger failed: {type(_e).__name__}: {_e}", file=_s.stderr)
-
-
-def generate_tts(text, output_path, voice=TTS_VOICE, speed=TTS_SPEED):
-    """Generate TTS audio using OpenAI's tts-1-hd. Returns True on success."""
-    api_key = os.environ.get("OPENAI_API_KEY", "")
-    if not api_key:
+def generate_tts(text, output_path, voice=TTS_VOICE, style=TTS_STYLE):
+    """Generate one TTS clip as MP3 via Gemini. Returns True on success."""
+    if not os.environ.get("GEMINI_API_KEY", ""):
         return False
-
     try:
-        response = httpx.post(
-            "https://api.openai.com/v1/audio/speech",
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-            },
-            json={
-                "model": TTS_MODEL,
-                "voice": voice,
-                "input": text,
-                "speed": speed,
-                "response_format": "mp3",
-            },
-            timeout=30,
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import gemini_tts
+        gemini_tts.synthesize_to_mp3(
+            text, Path(output_path), voice=voice, style=style,
+            log_action="hook_reel_tts", ffmpeg_path=_find_ffmpeg(), timeout=120,
         )
-        response.raise_for_status()
-        with open(output_path, "wb") as f:
-            f.write(response.content)
-        _log_openai_tts(len(text))
         return True
     except Exception as e:
         print(f"  TTS error: {e}")
@@ -518,18 +492,18 @@ def build_audio_segments(hook_text, quote, message, tmp_dir, ffmpeg_path):
 
     # Generate individual TTS clips
     clips = [
-        ("hook", hook_speech, "nova", 0.88),
-        ("message", message, "nova", 0.92),
-        ("bridge", bridge, "nova", 0.85),
-        ("quote", quote, "nova", 0.88),
-        ("cta", "The Lotus Lane.", "nova", 0.9),
+        ("hook", hook_speech, TTS_STYLE_SLOW),
+        ("message", message, TTS_STYLE),
+        ("bridge", bridge, TTS_STYLE_SLOW),
+        ("quote", quote, TTS_STYLE_SLOW),
+        ("cta", "The Lotus Lane.", TTS_STYLE),
     ]
 
     paths = {}
     durations = {}
-    for name, text, voice, speed in clips:
+    for name, text, style in clips:
         path = Path(tmp_dir) / f"{name}.mp3"
-        ok = generate_tts(text, path, voice=voice, speed=speed)
+        ok = generate_tts(text, path, style=style)
         if not ok:
             if name == "hook":
                 return None  # hook is required
@@ -675,7 +649,7 @@ def generate_hook_reel(date_str, verbose=True):
 
     # --- STEP 1: AUDIO — generate per-section clips, measure exact durations ---
     if verbose:
-        print(f"  [Step 1] Generating TTS (OpenAI {TTS_MODEL}/nova, per-section)...")
+        print(f"  [Step 1] Generating TTS (Gemini {TTS_MODEL}/{TTS_VOICE}, per-section)...")
 
     ts = build_audio_segments(hook_text, quote, message, tmp_dir, ffmpeg_path)
     has_audio = ts is not None
