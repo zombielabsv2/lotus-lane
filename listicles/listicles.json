@@ -9583,5 +9583,44 @@
       "starting-over",
       "feeling-like-a-failure"
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Still Frozen by Fear? 5 Reminders That Courage Was Never About Waiting Until You Felt Ready",
+    "theme": "courage",
+    "theme_name": "Courage",
+    "image": "listicles/2026-12-08.png",
+    "items": [
+      {
+        "quote": "Courage is not the absence of fear. Courage is feeling fear, recognizing fear, and still taking action.",
+        "source": "Discussions on Youth",
+        "explanation": "You don't have to stop being scared - you just have to move forward while the fear is still sitting right next to you."
+      },
+      {
+        "quote": "Having courage does not mean that we are unafraid. Having courage and showing courage means we face our fears.",
+        "source": "Discussions on Youth",
+        "explanation": "Every time you do the hard thing even though your hands are shaking, that counts as brave - no exceptions."
+      },
+      {
+        "quote": "No matter what happens, I will not be defeated. I will not run away. I will not complain. I will not be negative. I will keep advancing.",
+        "source": "The New Human Revolution, Vol. 1",
+        "explanation": "When life keeps pushing back, this kind of quiet daily stubbornness is the most powerful response you have."
+      },
+      {
+        "quote": "Be the kind of person who, when your feet hit the floor in the morning, makes the devil say, 'Oh no, they're up!'",
+        "source": "Youth and the Writings of Nichiren Daishonin",
+        "explanation": "Showing up fully - even on your worst days - is the kind of determination that changes what your life is capable of."
+      },
+      {
+        "quote": "The true hero is one who conquers his own anger and hatred.",
+        "source": "For Today and Tomorrow",
+        "explanation": "The hardest battle you'll ever fight isn't with anyone outside you - it's with the voices inside that want to give up or strike back."
+      }
+    ],
+    "struggles": [
+      "anxiety-insomnia",
+      "feeling-like-a-failure",
+      "burnout-recovery"
+    ]
   }
 ]
