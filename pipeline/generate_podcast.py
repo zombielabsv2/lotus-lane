@@ -4,7 +4,7 @@ Pipeline:
     1. Load wisdom/cache/{slug}.json (or other source)
     2. Strip HTML to spoken-text body
     3. Wrap with intro + outro template
-    4. Call OpenAI tts-1-hd (voice=nova) → MP3
+    4. Call Gemini TTS (gemini-3.8-flash-tts, voice Sulafat) → MP3
     5. Append warm 7s outro sting (pipeline/assets/outro_sting.mp3)
     6. Upload MP3 to gs://lotus-lane-content/podcast/{slug}.mp3
     7. Insert row in public.podcast_episodes (Supabase)
@@ -38,7 +38,7 @@ from dotenv import load_dotenv
 REPO_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(REPO_ROOT / ".env")
 
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "")
 SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "")
 
@@ -46,11 +46,12 @@ GCS_BUCKET = "lotus-lane-podcast"
 GCS_PREFIX = ""
 PUBLIC_BASE_URL = f"https://storage.googleapis.com/{GCS_BUCKET}"
 
-VOICE_MODEL = "openai:tts-1-hd:nova"
-OPENAI_TTS_PRICE_PER_CHAR = 30 / 1_000_000  # $30/M chars
+# Keep in step with pipeline/gemini_tts.py (GEMINI_TTS_MODEL, GEMINI_TTS_VOICE).
+VOICE_MODEL = "google:gemini-3.8-flash-tts:Sulafat"
 
 OUTRO_MUSIC_PATH = REPO_ROOT / "pipeline" / "assets" / "outro_sting.mp3"
 OUTRO_MUSIC_GAP_SECONDS = 0.5  # silence between voice end and music start
+OUTRO_MUSIC_SECONDS = 7.0  # length of outro_sting.mp3
 
 INTRO_TEMPLATE = (
     "Welcome to Lotus Lane Daily. I'm glad you're here.\n\n"
@@ -225,118 +226,29 @@ def pick_next_unpublished_slug() -> str | None:
     return None
 
 
-TTS_CHUNK_LIMIT = 3800  # OpenAI hard limit is 4096; leave headroom
+# Delivery direction for the narrator. It goes to Gemini as a style
+# annotation; the model reads the script text verbatim, so it never goes there.
+PODCAST_TTS_STYLE = (
+    "Warm, calm and unhurried, like a kind friend reading aloud to one listener. "
+    "Gentle pauses between paragraphs."
+)
 
 
-def _chunk_text(text: str, limit: int = TTS_CHUNK_LIMIT) -> list[str]:
-    """Split on paragraph boundaries, packing chunks up to `limit` chars."""
-    paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
-    chunks: list[str] = []
-    current = ""
-    for para in paragraphs:
-        candidate = (current + "\n\n" + para).strip() if current else para
-        if len(candidate) <= limit:
-            current = candidate
-            continue
-        if current:
-            chunks.append(current)
-        # Paragraph itself longer than limit — split on sentence boundaries
-        if len(para) > limit:
-            sentences = re.split(r"(?<=[.!?])\s+", para)
-            current = ""
-            for s in sentences:
-                cand2 = (current + " " + s).strip() if current else s
-                if len(cand2) <= limit:
-                    current = cand2
-                else:
-                    if current:
-                        chunks.append(current)
-                    current = s
-        else:
-            current = para
-    if current:
-        chunks.append(current)
-    return chunks
+def _gemini_tts():
+    """The shared Gemini TTS module, imported lazily so a dry run needs nothing."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import gemini_tts
+    return gemini_tts
 
 
-def _log_openai_tts(chars: int) -> None:
-    """Record this TTS call in api_usage_log so OpenAI spend can be split by app.
-    Charged per successful synthesis; retried failures don't bill. Non-fatal."""
-    try:
-        sys.path.insert(0, str(Path(__file__).parent.parent))
-        from usage_logger import log_usage, openai_tts_cost
-        log_usage(
-            app="lotus_lane", action="podcast_tts", model="openai:tts-1-hd",
-            cost_usd=openai_tts_cost("tts-1-hd", chars), metadata={"chars": chars},
-        )
-    except Exception as e:  # telemetry must never break the episode
-        print(f"[lotus_lane] usage_logger failed: {type(e).__name__}: {e}", file=sys.stderr)
-
-
-def _tts_one(text: str, out_path: Path, *, attempts: int = 3) -> None:
-    """Synthesize one chunk. Retries transient timeouts / 5xx — a single
-    OpenAI read timeout should not kill a whole multi-chunk episode."""
-    last_err: Exception | None = None
-    for attempt in range(1, attempts + 1):
-        try:
-            r = httpx.post(
-                "https://api.openai.com/v1/audio/speech",
-                headers={
-                    "Authorization": f"Bearer {OPENAI_API_KEY}",
-                    "Content-Type": "application/json",
-                },
-                json={
-                    "model": "tts-1-hd",
-                    "voice": "nova",
-                    "input": text,
-                    "response_format": "mp3",
-                },
-                timeout=300,
-            )
-        except httpx.TransportError as e:  # ReadTimeout, ConnectError, etc.
-            last_err = e
-        else:
-            if r.status_code < 400:
-                out_path.write_bytes(r.content)
-                _log_openai_tts(len(text))
-                return
-            if r.status_code < 500:  # 4xx is a hard error — don't retry
-                raise RuntimeError(f"OpenAI TTS {r.status_code}: {r.text[:300]}")
-            last_err = RuntimeError(f"OpenAI TTS {r.status_code}: {r.text[:300]}")
-        if attempt < attempts:
-            wait = 5 * attempt
-            print(f"      TTS attempt {attempt}/{attempts} failed ({last_err}); "
-                  f"retrying in {wait}s...")
-            time.sleep(wait)
-    raise RuntimeError(f"OpenAI TTS failed after {attempts} attempts: {last_err}")
-
-
-def synthesize_tts(text: str, out_path: Path) -> None:
-    """Chunked TTS: splits on paragraph boundaries, then concatenates MP3s."""
-    chunks = _chunk_text(text)
-    if len(chunks) == 1:
-        _tts_one(chunks[0], out_path)
-        return
-    from pydub import AudioSegment  # imported here so dry-run doesn't need it
-
-    parts_dir = out_path.parent / f"_parts_{out_path.stem}"
-    parts_dir.mkdir(parents=True, exist_ok=True)
-    parts: list[Path] = []
-    for i, chunk in enumerate(chunks, 1):
-        part_path = parts_dir / f"part_{i:02d}.mp3"
-        print(f"      chunk {i}/{len(chunks)} ({len(chunk)} chars)...")
-        _tts_one(chunk, part_path)
-        parts.append(part_path)
-
-    combined = AudioSegment.empty()
-    for p in parts:
-        combined += AudioSegment.from_mp3(p)
-    combined.export(out_path, format="mp3", bitrate="128k")
-
-    # Clean up part files
-    for p in parts:
-        p.unlink()
-    parts_dir.rmdir()
+def synthesize_tts(text: str, out_path: Path):
+    """Chunked Gemini TTS: sentence-boundary chunks, PCM joined, one MP3 encode.
+    Returns the TTSResult (tokens, cost, exact voice duration)."""
+    g = _gemini_tts()
+    return g.synthesize_to_mp3(
+        text, out_path, voice=g.GEMINI_TTS_VOICE, style=PODCAST_TTS_STYLE,
+        log_action="podcast_tts", verbose=True,
+    )
 
 
 def append_outro_music(voice_mp3: Path) -> None:
@@ -409,10 +321,21 @@ def gcs_object_exists(gcs_object: str) -> bool:
 
 
 def estimate_duration_seconds(char_count: int) -> int:
-    # OpenAI tts-1-hd nova averages ~14 chars/second when read.
+    # Read rate ~14 chars/second was measured on OpenAI nova. One 109-char
+    # Sulafat sample (2026-12-08) read at ~12.6 chars/s, too small to re-fit on.
+    # Only the dry-run estimate and the idempotent-retry path use this; a fresh
+    # render records the real decoded audio length.
     # Add ~7.5s for the 0.5s gap + 7s outro music sting.
     voice = max(60, int(char_count / 14))
     return voice + 8
+
+
+def estimate_tts_cost(char_count: int, duration_seconds: int) -> float:
+    """Dry-run Gemini TTS cost: ~4 chars per input token, 25 audio tokens/s."""
+    sys.path.insert(0, str(REPO_ROOT))
+    from usage_logger import gemini_tts_cost
+    voice_seconds = max(0, duration_seconds - 8)
+    return round(gemini_tts_cost(-(-char_count // 4), voice_seconds * 25), 5)
 
 
 def insert_episode_row(payload: dict) -> dict:
@@ -428,8 +351,8 @@ def insert_episode_row(payload: dict) -> dict:
 
 
 def run(slug: str, live: bool) -> None:
-    if live and not OPENAI_API_KEY:
-        sys.exit("OPENAI_API_KEY missing")
+    if live and not GEMINI_API_KEY:
+        sys.exit("GEMINI_API_KEY missing")
     if live and not (SUPABASE_URL and SUPABASE_SERVICE_KEY):
         sys.exit("SUPABASE_URL / SUPABASE_SERVICE_KEY missing")
 
@@ -440,14 +363,14 @@ def run(slug: str, live: bool) -> None:
     meta = load_wisdom_meta(slug)
     script = build_script(slug, cache["article_html"])
     chars = len(script)
-    cost = round(chars * OPENAI_TTS_PRICE_PER_CHAR, 5)
     duration = estimate_duration_seconds(chars)
+    cost = estimate_tts_cost(chars, duration)
 
     print(f"slug:        {slug}")
     print(f"title:       {meta['title']}")
     print(f"description: {meta['description']}")
     print(f"chars:       {chars:,} (~{duration}s = {duration//60}:{duration%60:02d})")
-    print(f"cost:        ${cost:.5f}")
+    print(f"cost:        ${cost:.5f} (estimate)")
     print(f"---script preview (first 240 chars)---")
     print(script[:240] + "...")
 
@@ -468,9 +391,13 @@ def run(slug: str, live: bool) -> None:
         audio_url = f"https://storage.googleapis.com/{GCS_BUCKET}/{gcs_object}"
         print(f"      {file_size/1024:.1f} KB at {audio_url}")
     else:
-        print("\n[1/4] Synthesizing audio via OpenAI tts-1-hd nova...")
-        synthesize_tts(script, mp3_path)
-        print(f"      voice {mp3_path.stat().st_size/1024:.1f} KB")
+        print("\n[1/4] Synthesizing audio via Gemini TTS (Sulafat)...")
+        tts = synthesize_tts(script, mp3_path)
+        duration = round(tts.duration_seconds + OUTRO_MUSIC_GAP_SECONDS + OUTRO_MUSIC_SECONDS)
+        if tts.cost_usd is not None:
+            cost = round(tts.cost_usd, 5)
+        print(f"      voice {mp3_path.stat().st_size/1024:.1f} KB, "
+              f"{tts.duration_seconds:.1f}s, {tts.requests} request(s), ${cost:.5f}")
 
         print("[2/4] Appending outro music sting...")
         append_outro_music(mp3_path)

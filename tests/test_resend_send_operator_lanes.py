@@ -91,11 +91,29 @@ def test_fingerprint_nul_separator_survives():
 def test_whole_file_parses():
     """test_resend_send_mobile_safe.py only parses the half above Deno.serve.
     The deferral branches live below it, so parse the WHOLE file here."""
+    # Node 24 ignores --experimental-strip-types under --check and reports the
+    # first type annotation as a SyntaxError (CI broke on 8 Dec 2026 with no
+    # change to this file). Strip with module.stripTypeScriptTypes where Node
+    # has it, then syntax-check the result as a module; older Node falls back to
+    # the flag, which still works there.
+    script = r"""
+const fs = require('fs'), m = require('module'), vm = require('vm');
+const src = fs.readFileSync(process.argv[1], 'utf8');
+if (typeof m.stripTypeScriptTypes !== 'function') process.exit(42);
+const js = m.stripTypeScriptTypes(src);
+try { new vm.SourceTextModule(js); } catch (e) {
+  if (e instanceof SyntaxError) { console.error(String(e)); process.exit(1); }
+  throw e;
+}
+"""
+    ts = str(FUNC.with_suffix(".ts"))
     out = subprocess.run(
-        [
-            "node", "--experimental-strip-types", "--check",
-            str(FUNC.with_suffix(".ts")),
-        ],
+        ["node", "--experimental-vm-modules", "-e", script, ts],
         capture_output=True, text=True,
     )
+    if out.returncode == 42:
+        out = subprocess.run(
+            ["node", "--experimental-strip-types", "--check", ts],
+            capture_output=True, text=True,
+        )
     assert out.returncode == 0, f"edge function does not parse:\n{out.stderr}"

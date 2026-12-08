@@ -45,7 +45,7 @@ Mon/Wed/Fri 11:30 AM IST → generate-strip.yml
 | `ikeda/quotes.json` | 315 curated Ikeda quotes across 21 themes |
 | `ikeda/index.html` | Ikeda Guidance landing page (search + browse by theme) |
 | `ikeda/{theme}.html` | Individual theme pages (courage, hope, peace, etc.) |
-| `pipeline/generate_podcast.py` | Lotus Lane Daily — wisdom HTML → OpenAI tts-1-hd nova → GCS → Supabase. Chunked TTS (4096-char limit), idempotent retry, --live for prod |
+| `pipeline/generate_podcast.py` | Lotus Lane Daily — wisdom HTML → Gemini TTS (gemini-3.8-flash-tts, voice Sulafat, via `pipeline/gemini_tts.py`) → MP3 → GCS → Supabase. Sentence-boundary chunks (≤3,000 chars), PCM joined, one ffmpeg MP3 encode; idempotent retry, --live for prod |
 | `pipeline/generate_podcast_feed.py` | Builds Apple-compliant `podcast.xml` from `podcast_episodes` Supabase table (uses `quoteattr()` for attrs — unescaped `&` will break parsers) |
 | `pipeline/generate_podcast_cover.py` | 1500x1500 PNG cover art (cream + red, lotus mark) |
 | `podcast/index.html` | Listen page — fetches `podcast.xml` client-side, episode players, Copy-RSS button, native share, episode deep-links via `?ep=slug` |
@@ -80,7 +80,7 @@ Mon/Wed/Fri 11:30 AM IST → generate-strip.yml
 
 ## GitHub Secrets Required
 
-**Active:** ANTHROPIC_API_KEY, OPENAI_API_KEY, ELEVENLABS_API_KEY, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_KEY, RESEND_API_KEY, NOTIFY_EMAIL, GH_PAT (for nichiren-chatbot checkout)
+**Active:** ANTHROPIC_API_KEY, OPENAI_API_KEY (images + QC), GEMINI_API_KEY (podcast + hook-reel TTS), ELEVENLABS_API_KEY, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_KEY, RESEND_API_KEY, NOTIFY_EMAIL, GH_PAT (for nichiren-chatbot checkout)
 
 **Not yet configured:** PINTEREST_ACCESS_TOKEN, PINTEREST_REFRESH_TOKEN, PINTEREST_APP_ID, PINTEREST_APP_SECRET, PINTEREST_BOARD_ID, TUMBLR_ACCESS_TOKEN, TUMBLR_CONSUMER_KEY, TUMBLR_CONSUMER_SECRET, TUMBLR_BLOG_NAME, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_USER_ID
 

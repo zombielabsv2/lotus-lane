@@ -1,5 +1,6 @@
 """Centralized API Usage Logger — logs Anthropic API calls to Supabase api_usage_log table."""
 import json, logging, os, sys
+from datetime import date, datetime, timezone
 import httpx
 
 logger = logging.getLogger(__name__)
@@ -13,9 +14,8 @@ ANTHROPIC_PRICING = {
 _DEFAULT_PRICING = {"input": 3.0 / 1_000_000, "output": 15.0 / 1_000_000}
 
 # --- OpenAI prices, verified 2026-07-10 --------------------------------------
-# TTS bills per character; gpt-image-1 bills per image by size+quality; chat
-# models bill per token. These are the only OpenAI models the empire calls.
-OPENAI_TTS_PRICE_PER_CHAR = {"tts-1": 15.0 / 1_000_000, "tts-1-hd": 30.0 / 1_000_000}
+# gpt-image-1 bills per image by size+quality; chat models bill per token.
+# TTS moved to Gemini (OpenAI tts-1 / tts-1-hd shut off 2027-01-06).
 OPENAI_IMAGE_PRICE = {("gpt-image-1", "low"): 0.011,
                       ("gpt-image-1", "medium"): 0.042,
                       ("gpt-image-1", "high"): 0.167,   # 1024x1024
@@ -26,10 +26,31 @@ OPENAI_TOKEN_PRICING = {"gpt-4o-mini": {"input": 0.15 / 1_000_000, "output": 0.6
                         "gpt-5.4-nano": {"input": 0.20 / 1_000_000, "output": 1.25 / 1_000_000}}
 
 
-def openai_tts_cost(model, chars):
-    """USD for a text-to-speech call. None if the model isn't priced here."""
-    rate = OPENAI_TTS_PRICE_PER_CHAR.get(model)
-    return None if rate is None else round(chars * rate, 6)
+# --- Gemini TTS (gemini-3.8-flash-tts), paid standard tier ------------------
+# Google's pricing page, read 2026-12-08: audio output and text input are billed
+# per token; audio is 25 tokens per second. The price doubles on 2027-01-01.
+GEMINI_TTS_PRICE_SCHEDULE = [
+    # (effective from, USD per 1M input tokens, USD per 1M output audio tokens)
+    (date(2027, 1, 1), 1.00, 18.00),
+    (date(1970, 1, 1), 0.50, 9.00),
+]
+
+
+def gemini_tts_rates(on=None):
+    """(input $/token, output-audio $/token) in force on `on` (UTC today if None)."""
+    on = on or datetime.now(timezone.utc).date()
+    for start, inp, out in GEMINI_TTS_PRICE_SCHEDULE:
+        if on >= start:
+            return inp / 1_000_000, out / 1_000_000
+    raise ValueError(f"no Gemini TTS price for {on}")
+
+
+def gemini_tts_cost(input_tokens, output_audio_tokens, on=None):
+    """USD for a Gemini TTS request. None if either count is unknown."""
+    if input_tokens is None or output_audio_tokens is None:
+        return None
+    inp, out = gemini_tts_rates(on)
+    return round(input_tokens * inp + output_audio_tokens * out, 6)
 
 
 def openai_image_cost(model, quality, n=1):
