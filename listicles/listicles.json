@@ -9739,5 +9739,44 @@
       "overcoming-imposter-syndrome",
       "starting-over"
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Still Figuring Out Who You're Supposed to Be? 5 Truths Every Young Person Needs to Hear Right Now",
+    "theme": "youth",
+    "theme_name": "Youth",
+    "image": "listicles/2026-12-12.png",
+    "items": [
+      {
+        "quote": "Youth is not a time of life - it is a state of mind. As long as you have a dream, as long as you have a fighting spirit, you are forever young.",
+        "source": "Discussions on Youth",
+        "explanation": "If you've been told your best years are behind you, this is a reminder that your fire - not your age - defines you."
+      },
+      {
+        "quote": "Nothing is more precious than youth. Do not waste a single day. Challenge yourselves! Grow! There is no time to be idle.",
+        "source": "For Today and Tomorrow",
+        "explanation": "On the days when scrolling and drifting feel easier than growing, this is the push you need to do one hard thing."
+      },
+      {
+        "quote": "In youth, you should aim for the highest goals. Dream big. And then do everything in your power to make those dreams a reality.",
+        "source": "Youth and the Writings of Nichiren Daishonin",
+        "explanation": "The world will keep handing you smaller versions of your dreams - this is your permission to refuse the discount."
+      },
+      {
+        "quote": "The voice of a single young person, if it rings with truth and conviction, can change the world.",
+        "source": "The New Human Revolution, Vol. 11",
+        "explanation": "When you feel too small or too unknown to matter, remember that every movement that changed history started with one honest voice."
+      },
+      {
+        "quote": "Be a person of substance, not merely of surface. The depth of your character will determine your influence in the world.",
+        "source": "For Today and Tomorrow",
+        "explanation": "In a world that rewards likes and appearances, real influence is quietly built by who you are when no one is watching."
+      }
+    ],
+    "struggles": [
+      "overcoming-imposter-syndrome",
+      "comparison-trap",
+      "feeling-like-a-failure"
+    ]
   }
 ]
