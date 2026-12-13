@@ -351,7 +351,8 @@ def insert_episode_row(payload: dict) -> dict:
 
 
 def run(slug: str, live: bool) -> None:
-    if live and not GEMINI_API_KEY:
+    # The vertex backend authenticates with the workflow's service account.
+    if live and not GEMINI_API_KEY and _gemini_tts().backend() != "vertex":
         sys.exit("GEMINI_API_KEY missing")
     if live and not (SUPABASE_URL and SUPABASE_SERVICE_KEY):
         sys.exit("SUPABASE_URL / SUPABASE_SERVICE_KEY missing")
