@@ -10,6 +10,18 @@ chunks and only one lossy encode.
 
 The model reads the text verbatim, so delivery instructions go in the
 `speech_metadata` style annotation, never in the text itself.
+
+TWO BACKENDS (2026-12-13). `aistudio` calls the Gemini API with an API key, on
+an AI Studio project billed by PREPAID credits; on 11 Dec those ran out and the
+podcast failed with a 402. `vertex` calls the same model through Vertex AI on a
+GCP project, billed to the monthly postpaid Cloud invoice, authenticated with
+the workflow's service account. GEMINI_TTS_BACKEND picks one; unset, a run with
+an API key uses aistudio and one without uses vertex.
+
+Vertex does not take the style annotation for this model: its Interactions API
+refuses the model, generateContent refuses a systemInstruction, and a style
+written into the text is read aloud (measured: 2.8s -> 11.8s for one sentence).
+So on vertex the style is dropped and the voice carries the delivery.
 """
 
 from __future__ import annotations
@@ -31,6 +43,10 @@ from pathlib import Path
 import httpx
 
 GEMINI_TTS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+VERTEX_TTS_URL = ("https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/"
+                  "publishers/google/models/{model}:generateContent")
+# The GCP project whose postpaid billing account pays for the vertex backend.
+DEFAULT_VERTEX_PROJECT = "astromedha-cron"
 GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
 # "Warm" in Google's voice list; chosen to replace OpenAI's nova.
 GEMINI_TTS_VOICE = "Sulafat"
@@ -77,6 +93,73 @@ class TTSResult:
 
 def api_key() -> str:
     return os.environ.get("GEMINI_API_KEY", "")
+
+
+def backend(key: str | None = None) -> str:
+    """"vertex" or "aistudio". GEMINI_TTS_BACKEND wins; otherwise a key, passed
+    or in the environment, means aistudio. See the module docstring."""
+    b = os.environ.get("GEMINI_TTS_BACKEND", "").strip().lower()
+    if b in ("vertex", "aistudio"):
+        return b
+    return "aistudio" if (key or api_key()) else "vertex"
+
+
+def vertex_project() -> str:
+    return (os.environ.get("GEMINI_TTS_PROJECT") or os.environ.get("GOOGLE_CLOUD_PROJECT")
+            or DEFAULT_VERTEX_PROJECT)
+
+
+_TOKEN: dict = {}
+
+
+def _vertex_token() -> str:
+    """An OAuth access token from Application Default Credentials (the
+    workflow's google-github-actions/auth step, or gcloud ADC locally)."""
+    import google.auth
+    import google.auth.transport.requests
+    creds = _TOKEN.get("creds")
+    if creds is None:
+        creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+        _TOKEN["creds"] = creds
+    if not creds.valid:
+        creds.refresh(google.auth.transport.requests.Request())
+    return creds.token
+
+
+def build_vertex_request(text: str, voice: str = GEMINI_TTS_VOICE) -> dict:
+    """generateContent body for the vertex backend. No style: see the docstring."""
+    return {
+        "contents": [{"role": "user", "parts": [{"text": text}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
+        },
+    }
+
+
+def vertex_to_payload(resp: dict) -> dict:
+    """Map a generateContent response onto the Interactions shape that
+    parse_audio_response reads, so both backends decode the same way."""
+    content = []
+    for cand in resp.get("candidates") or []:
+        for part in ((cand or {}).get("content") or {}).get("parts") or []:
+            inline = (part or {}).get("inlineData") or {}
+            if inline.get("data"):
+                content.append({"type": "audio", "data": inline["data"],
+                                "mime_type": inline.get("mimeType")})
+    payload: dict = {"steps": [{"content": content}]}
+    um = resp.get("usageMetadata")
+    if isinstance(um, dict):
+        usage: dict = {}
+        if isinstance(um.get("promptTokenCount"), int):
+            usage["input_tokens"] = um["promptTokenCount"]
+        audio = [d.get("tokenCount") for d in um.get("candidatesTokensDetails") or []
+                 if isinstance(d, dict) and str(d.get("modality", "")).upper() == "AUDIO"
+                 and isinstance(d.get("tokenCount"), int)]
+        if audio:
+            usage["output_tokens_by_modality"] = {"audio": sum(audio)}
+        payload["usage"] = usage
+    return payload
 
 
 def build_request(text: str, voice: str = GEMINI_TTS_VOICE, style: str | None = None) -> dict:
@@ -221,23 +304,35 @@ def synthesize_chunk(text: str, *, voice: str = GEMINI_TTS_VOICE, style: str | N
                      key: str | None = None, attempts: int = 3, timeout: float = 300,
                      log_action: str | None = None) -> TTSResult:
     """One request. Retries transport errors, 429 and 5xx; other 4xx is fatal."""
-    key = key if key is not None else api_key()
-    if not key:
-        raise RuntimeError("GEMINI_API_KEY not set")
+    vertex = backend(key) == "vertex"
+    if not vertex:
+        key = key if key is not None else api_key()
+        if not key:
+            raise RuntimeError("GEMINI_API_KEY not set")
     last_err: Exception | None = None
     for attempt in range(1, attempts + 1):
         try:
-            r = httpx.post(
-                GEMINI_TTS_URL,
-                headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-                json=build_request(text, voice, style),
-                timeout=timeout,
-            )
+            if vertex:
+                r = httpx.post(
+                    VERTEX_TTS_URL.format(project=vertex_project(), model=GEMINI_TTS_MODEL),
+                    headers={"Authorization": f"Bearer {_vertex_token()}",
+                             "Content-Type": "application/json"},
+                    json=build_vertex_request(text, voice),
+                    timeout=timeout,
+                )
+            else:
+                r = httpx.post(
+                    GEMINI_TTS_URL,
+                    headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                    json=build_request(text, voice, style),
+                    timeout=timeout,
+                )
         except httpx.TransportError as e:
             last_err = e
         else:
             if r.status_code < 400:
-                res = parse_audio_response(r.json(), text)
+                body = r.json()
+                res = parse_audio_response(vertex_to_payload(body) if vertex else body, text)
                 if log_action:
                     _log_usage(log_action, res)
                 return res

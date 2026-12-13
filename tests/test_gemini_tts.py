@@ -95,6 +95,8 @@ def test_synthesize_chunk_posts_to_interactions_with_key_header():
 
 
 def test_missing_key_raises(monkeypatch):
+    # Without a key the default is now vertex; the guard is for aistudio.
+    monkeypatch.setenv("GEMINI_TTS_BACKEND", "aistudio")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
         gemini_tts.synthesize_chunk("Hello.")
@@ -271,3 +273,58 @@ def test_hook_reel_without_key_stays_silent(tmp_path, monkeypatch):
     with patch.object(gemini_tts, "synthesize_to_mp3") as s2m:
         assert hr.generate_tts("Hello.", tmp_path / "a.mp3") is False
     s2m.assert_not_called()
+
+
+# --- vertex backend (2026-12-13: AI Studio prepaid credits ran out) ---------
+
+def _vertex_response(wav: bytes, prompt_tokens=7, audio_tokens=70):
+    return {"candidates": [{"content": {"role": "model", "parts": [
+                {"inlineData": {"mimeType": "audio/wav",
+                                "data": base64.b64encode(wav).decode()}}]}}],
+            "usageMetadata": {"promptTokenCount": prompt_tokens,
+                              "candidatesTokenCount": audio_tokens,
+                              "candidatesTokensDetails": [{"modality": "AUDIO",
+                                                           "tokenCount": audio_tokens}]}}
+
+
+def test_backend_selection(monkeypatch):
+    monkeypatch.delenv("GEMINI_TTS_BACKEND", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert gemini_tts.backend() == "vertex"
+    assert gemini_tts.backend("k") == "aistudio"
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    assert gemini_tts.backend() == "aistudio"
+    monkeypatch.setenv("GEMINI_TTS_BACKEND", "vertex")
+    assert gemini_tts.backend("k") == "vertex"
+
+
+def test_vertex_request_carries_voice_and_no_style():
+    body = gemini_tts.build_vertex_request("Hello.", "Sulafat")
+    assert body["contents"][0]["parts"][0]["text"] == "Hello."
+    assert body["generationConfig"]["responseModalities"] == ["AUDIO"]
+    assert body["generationConfig"]["speechConfig"]["voiceConfig"][
+        "prebuiltVoiceConfig"]["voiceName"] == "Sulafat"
+    assert "systemInstruction" not in body  # Vertex rejects it for this model
+
+
+def test_vertex_response_decodes_through_the_shared_parser():
+    wav = _wav_bytes(n_frames=24_000)
+    res = gemini_tts.parse_audio_response(
+        gemini_tts.vertex_to_payload(_vertex_response(wav)), "Hello.")
+    assert res.duration_seconds == pytest.approx(1.0)
+    assert (res.input_tokens, res.output_audio_tokens) == (7, 70)
+    assert res.tokens_estimated is False
+
+
+def test_vertex_chunk_posts_to_the_project_with_a_bearer_token(monkeypatch):
+    monkeypatch.setenv("GEMINI_TTS_BACKEND", "vertex")
+    monkeypatch.setenv("GEMINI_TTS_PROJECT", "proj-x")
+    monkeypatch.setattr(gemini_tts, "_vertex_token", lambda: "tok")
+    resp = MagicMock(status_code=200)
+    resp.json.return_value = _vertex_response(_wav_bytes())
+    with patch.object(gemini_tts.httpx, "post", return_value=resp) as post:
+        res = gemini_tts.synthesize_chunk("Hello.", style="warm")
+    url = post.call_args.args[0]
+    assert "/projects/proj-x/" in url and url.endswith(":generateContent")
+    assert post.call_args.kwargs["headers"]["Authorization"] == "Bearer tok"
+    assert res.pcm

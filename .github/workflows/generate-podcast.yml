@@ -68,7 +68,11 @@ jobs:
 
       - name: Generate episode
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Vertex AI on astromedha-cron: billed to the monthly postpaid GCP
+          # invoice, authenticated by the "Auth to GCS" step above. The AI Studio
+          # key's prepaid credits ran out on 11 Dec (402). See gemini_tts.py.
+          GEMINI_TTS_BACKEND: vertex
+          GEMINI_TTS_PROJECT: astromedha-cron
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           PYTHONIOENCODING: utf-8
