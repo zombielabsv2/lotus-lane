@@ -3552,5 +3552,24 @@
     "category": "anger",
     "topic": "snapping at people you love",
     "characters": []
+  },
+  {
+    "date": "2026-12-14",
+    "title": "I Kept Saying 'No Problem At All' While Everything Was a Problem",
+    "image": "https://zombielabsv2.github.io/lotus-lane-assets/2026-12-14.png",
+    "message": "Feeling like a burden often means you have been carrying everything alone for so long that needing help feels like failure. It is not. Letting someone in is not weakness — it is the first honest thing you can do.",
+    "quote": "Iron, when heated in the flames and pounded, becomes a fine sword.",
+    "source": "Nichiren Daishonin, 'The Three Obstacles and Four Devils', WND-1, p. 637",
+    "tags": [
+      "loneliness",
+      "asking-for-help",
+      "vulnerability"
+    ],
+    "category": "loneliness",
+    "topic": "feeling like a burden",
+    "characters": [
+      "meera",
+      "vikram"
+    ]
   }
 ]
