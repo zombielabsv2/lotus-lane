@@ -9817,5 +9817,44 @@
       "anger-you-cant-control",
       "how-to-forgive"
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Angry at the State of the World? 5 Truths About Where Peace Actually Begins",
+    "theme": "peace",
+    "theme_name": "Peace",
+    "image": "listicles/2026-12-14.png",
+    "items": [
+      {
+        "quote": "A person who can build peace within their own heart can contribute to building peace in the world.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "The calm you build inside yourself today quietly ripples outward into every conversation, relationship, and community you touch."
+      },
+      {
+        "quote": "There is no enemy in Buddhism. There is only delusion to be overcome. When we see others as enemies, we have already lost the battle for peace.",
+        "source": "The New Human Revolution, Vol. 6",
+        "explanation": "Every time you catch yourself writing someone off as the villain, you are giving away the inner peace that was yours to keep."
+      },
+      {
+        "quote": "As long as we continue to demonize others, peace will remain a dream. Peace begins the moment we recognize the humanity in every person.",
+        "source": "For Today and Tomorrow",
+        "explanation": "Even one moment of genuinely seeing the person behind the opinion you hate can quietly dissolve the wall that felt permanent."
+      },
+      {
+        "quote": "The most powerful force for peace is not a government, not an army, not a treaty. It is the awakened awareness of individual human beings.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "You are not too small or too ordinary - your single shift in awareness carries more weight than you have been told to believe."
+      },
+      {
+        "quote": "The people - the ordinary citizens of the world - are the true protagonists of peace. Not politicians, not leaders, but everyday people with the courage to connect.",
+        "source": "For Today and Tomorrow",
+        "explanation": "Every real conversation you choose to have across a divide does something that no policy or headline ever could."
+      }
+    ],
+    "struggles": [
+      "anger-you-cant-control",
+      "how-to-forgive",
+      "loneliness-despite-everything"
+    ]
   }
 ]
