@@ -24,8 +24,22 @@
     <itunes:category text="Religion &amp; Spirituality">
       <itunes:category text="Buddhism" />
     </itunes:category>
-    <pubDate>Sun, 13 Dec 2026 18:55:31 +0000</pubDate>
-    <lastBuildDate>Sun, 13 Dec 2026 18:55:31 +0000</lastBuildDate>
+    <pubDate>Mon, 14 Dec 2026 05:41:45 +0000</pubDate>
+    <lastBuildDate>Mon, 14 Dec 2026 05:41:45 +0000</lastBuildDate>
+    <item>
+      <title>How to Cope With Being Laid Off</title>
+      <link>https://thelotuslane.in/wisdom/laid-off.html</link>
+      <guid isPermaLink="false">https://storage.googleapis.com/lotus-lane-podcast/laid-off.mp3</guid>
+      <pubDate>Mon, 14 Dec 2026 05:41:44 +0000</pubDate>
+      <description>You know that feeling when you walk into a meeting you didn't put on your calendar, and there's someone from HR sitting next to your manager, and they won't quite look at you?</description>
+      <itunes:summary>You know that feeling when you walk into a meeting you didn't put on your calendar, and there's someone from HR sitting next to your manager, and they won't quite look at you?</itunes:summary>
+      <itunes:author>The Lotus Lane</itunes:author>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>8:27</itunes:duration>
+      <itunes:episode>130</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://storage.googleapis.com/lotus-lane-podcast/laid-off.mp3" length="8107615" type="audio/mpeg" />
+    </item>
     <item>
       <title>How to Calm Job Interview Anxiety</title>
       <link>https://thelotuslane.in/wisdom/job-interview-anxiety.html</link>
