@@ -9856,5 +9856,44 @@
       "how-to-forgive",
       "loneliness-despite-everything"
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Rethinking Everything You Were Taught About Being Smart - 5 Truths That Actually Matter",
+    "theme": "education",
+    "theme_name": "Education",
+    "image": "listicles/2026-12-15.png",
+    "items": [
+      {
+        "quote": "A truly educated person is not someone who has memorized facts, but someone who can think critically, feel compassionately, and act courageously.",
+        "source": "Discussions on Youth",
+        "explanation": "Your grades never told the full story - the real measure of your education is how you treat people under pressure."
+      },
+      {
+        "quote": "Education is not the filling of a pail, but the lighting of a fire. The purpose of education is to cultivate the wisdom and compassion to create value in any situation.",
+        "source": "Soka Education",
+        "explanation": "If school left you feeling empty rather than curious, you were given information when you deserved inspiration."
+      },
+      {
+        "quote": "Education that does not teach people how to live, how to face suffering, and how to create meaning - such education is incomplete.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "No class prepared you for grief, failure, or hard choices - and that gap is exactly why so many people feel lost as adults."
+      },
+      {
+        "quote": "A person who has learned to think for themselves - that is the greatest product of education.",
+        "source": "Discussions on Youth",
+        "explanation": "The most valuable thing any school could have given you was the confidence to question what you were told and trust your own mind."
+      },
+      {
+        "quote": "The goal of education should be the happiness of the learner. Any system of education that does not lead to happiness has failed.",
+        "source": "Soka Education",
+        "explanation": "If learning something new no longer excites you, you were taught to perform for a system rather than grow for yourself."
+      }
+    ],
+    "struggles": [
+      "feeling-like-a-failure",
+      "overcoming-imposter-syndrome",
+      "comparison-trap"
+    ]
   }
 ]
