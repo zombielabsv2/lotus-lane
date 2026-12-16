@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://thelotuslane.in/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>I've Rewritten This Business Plan Six Times and It Still Feels Like Garbage</title>
+      <link>https://thelotuslane.in/strips/2026-12-16.html</link>
+      <description>Hitting a wall after real effort is not a sign you're doing it wrong — sometimes it's the first honest signal that you've grown past where you were before. The next step doesn't have to be big. It just has to be one.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://thelotuslane.in/strips/2026-12-16.html</guid>
+      <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-12-16.png" type="image/png" />
+    </item>
+    <item>
       <title>I Kept Saying 'No Problem At All' While Everything Was a Problem</title>
       <link>https://thelotuslane.in/strips/2026-12-14.html</link>
       <description>Feeling like a burden often means you have been carrying everything alone for so long that needing help feels like failure. It is not. Letting someone in is not weakness — it is the first honest thing you can do.</description>
@@ -397,14 +405,6 @@
       <pubDate>Mon, 24 Aug 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://thelotuslane.in/strips/2026-08-24.html</guid>
       <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-08-24.png" type="image/png" />
-    </item>
-    <item>
-      <title>My Son Had a Meltdown in the Mall and Every Stranger Had an Opinion</title>
-      <link>https://thelotuslane.in/strips/2026-08-21.html</link>
-      <description>Parenting a child with special needs can feel like failing in public, constantly. But the quiet moments — staying on the floor with them, showing up again the next morning — those are not small things. They are the whole thing.</description>
-      <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://thelotuslane.in/strips/2026-08-21.html</guid>
-      <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-08-21.png" type="image/png" />
     </item>
   </channel>
 </rss>
