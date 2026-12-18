@@ -9973,5 +9973,44 @@
       "burnout-recovery",
       "starting-over"
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Can't See a Way Out? 5 Truths About Hope That Will Change How You Face Tomorrow",
+    "theme": "hope",
+    "theme_name": "Hope",
+    "image": "listicles/2026-12-18.png",
+    "items": [
+      {
+        "quote": "Winter always turns to spring. Never, from ancient times on, has anyone heard or seen of winter turning back to autumn.",
+        "source": "The Writings of Nichiren Daishonin (referenced in guidance)",
+        "explanation": "When life feels frozen and stuck, this reminds you that darkness has never once won permanently - relief is already moving toward you."
+      },
+      {
+        "quote": "Hope is not a matter of ability; it is a matter of decision.",
+        "source": "Discussions on Youth",
+        "explanation": "You don't need to feel hopeful right now - you just need to choose it, the same way you choose to get out of bed on the hardest mornings."
+      },
+      {
+        "quote": "No matter how hopeless or bleak things appear, the moment you resolve to never give up, every nerve and fiber in your being will orient itself toward your success.",
+        "source": "Faith Into Action",
+        "explanation": "The simple decision to keep going - even without a clear plan - is enough to shift something real inside you toward recovery and forward motion."
+      },
+      {
+        "quote": "No one can make you feel hopeless unless you allow them to. Hope resides in the heart. It is something you create.",
+        "source": "Discussions on Youth",
+        "explanation": "The circumstances around you, the people who doubted you, the setbacks you suffered - none of them have the final say over what lives inside you."
+      },
+      {
+        "quote": "Each morning we are born again. What we do today is what matters most.",
+        "source": "For Today and Tomorrow",
+        "explanation": "Yesterday's failures and last year's losses do not have to define today - every single morning hands you a clean and usable starting point."
+      }
+    ],
+    "struggles": [
+      "depression-fog",
+      "starting-over",
+      "feeling-like-a-failure"
+    ]
   }
 ]
