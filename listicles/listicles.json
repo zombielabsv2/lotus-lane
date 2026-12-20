@@ -10051,5 +10051,44 @@
       "feeling-like-a-failure",
       "depression-fog"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Feel Like Nothing You Do Actually Changes Anything? 5 Truths About the Power Hiding Inside You",
+    "theme": "human-revolution",
+    "theme_name": "Human Revolution",
+    "image": "listicles/2026-12-20.png",
+    "items": [
+      {
+        "quote": "Changing ourselves is the most difficult revolution of all. But it is the most important revolution.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "When life feels out of control, the one place real change is always possible is the person looking back at you in the mirror."
+      },
+      {
+        "quote": "A great human revolution in just a single individual will help achieve a change in the destiny of a nation and, further, will enable a change in the destiny of all humankind.",
+        "source": "The Human Revolution",
+        "explanation": "Your personal struggles and the effort you put into overcoming them are not small - they ripple outward in ways you may never fully see."
+      },
+      {
+        "quote": "Human revolution is not something special or out of the ordinary. It is the process of transforming our lives, one challenge at a time.",
+        "source": "Discussions on Youth",
+        "explanation": "You do not need a dramatic turning point - every small decision to show up differently is already the change you are looking for."
+      },
+      {
+        "quote": "When you change, the world around you will change. Everything begins with your own human revolution.",
+        "source": "Discussions on Youth",
+        "explanation": "The relationship that frustrates you, the job that drains you, the life that feels stuck - all of it shifts when you do."
+      },
+      {
+        "quote": "Our lives are like gardens. We can grow flowers or we can grow weeds. It all depends on what we plant and how we tend our garden.",
+        "source": "For Today and Tomorrow",
+        "explanation": "What you feed daily with your attention and habits is quietly building the life you will be living a year from now."
+      }
+    ],
+    "struggles": [
+      "feeling-like-a-failure",
+      "starting-over",
+      "burnout-recovery"
+    ]
   }
 ]
