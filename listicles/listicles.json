@@ -10129,5 +10129,44 @@
       "feeling-like-a-failure",
       "depression-fog"
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Never Had a Mentor - or Lost One? 5 Truths About the Most Powerful Bond You'll Ever Know",
+    "theme": "mentor-disciple",
+    "theme_name": "Mentor & Disciple",
+    "image": "listicles/2026-12-22.png",
+    "items": [
+      {
+        "quote": "A mentor does not exist to create followers. A mentor exists to create leaders.",
+        "source": "Discussions on Youth",
+        "explanation": "If someone in your life only wants your loyalty and not your growth, that is not a mentor - that is control."
+      },
+      {
+        "quote": "A disciple's mission is not to follow the mentor blindly, but to realize the mentor's vision - even surpassing the mentor.",
+        "source": "Discussions on Youth",
+        "explanation": "The greatest way to honor someone who believed in you is to go further than they ever imagined you could."
+      },
+      {
+        "quote": "The true disciple is one who carries on the mentor's spirit. Not as a copy, but as a creative continuation.",
+        "source": "The New Human Revolution, Vol. 6",
+        "explanation": "You are not meant to become your mentor - you are meant to take what they gave you and build something only you could build."
+      },
+      {
+        "quote": "The path of mentor and disciple is the path of shared struggle. It is not about hierarchy - it is about sharing the same commitment, the same vision, the same heart.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "The right mentor does not stand above you looking down - they stand beside you in the hard moments that most people never see."
+      },
+      {
+        "quote": "When the disciple truly stands up with the same spirit as the mentor, the power to change the world emerges.",
+        "source": "The New Human Revolution, Vol. 18",
+        "explanation": "There is a moment when everything someone taught you stops being their dream and starts becoming your mission - that is where real change begins."
+      }
+    ],
+    "struggles": [
+      "feeling-like-a-failure",
+      "overcoming-imposter-syndrome",
+      "starting-over"
+    ]
   }
 ]
