@@ -24,8 +24,22 @@
     <itunes:category text="Religion &amp; Spirituality">
       <itunes:category text="Buddhism" />
     </itunes:category>
-    <pubDate>Wed, 23 Dec 2026 05:35:38 +0000</pubDate>
-    <lastBuildDate>Wed, 23 Dec 2026 05:35:38 +0000</lastBuildDate>
+    <pubDate>Fri, 25 Dec 2026 05:36:25 +0000</pubDate>
+    <lastBuildDate>Fri, 25 Dec 2026 05:36:25 +0000</lastBuildDate>
+    <item>
+      <title>When Everyone Seems Richer Than You</title>
+      <link>https://thelotuslane.in/wisdom/lifestyle-envy.html</link>
+      <guid isPermaLink="false">https://storage.googleapis.com/lotus-lane-podcast/lifestyle-envy.mp3</guid>
+      <pubDate>Fri, 25 Dec 2026 05:36:24 +0000</pubDate>
+      <description>You know that feeling when you put the phone down and the room you are sitting in suddenly looks smaller and shabbier than it did ten minutes ago?</description>
+      <itunes:summary>You know that feeling when you put the phone down and the room you are sitting in suddenly looks smaller and shabbier than it did ten minutes ago?</itunes:summary>
+      <itunes:author>The Lotus Lane</itunes:author>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>8:01</itunes:duration>
+      <itunes:episode>135</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://storage.googleapis.com/lotus-lane-podcast/lifestyle-envy.mp3" length="7703030" type="audio/mpeg" />
+    </item>
     <item>
       <title>Rebuilding Life After a Health Crisis</title>
       <link>https://thelotuslane.in/wisdom/life-after-a-health-crisis.html</link>
