@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://thelotuslane.in/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>I Keep Looking for Him in Every Room and He's Not There Anymore</title>
+      <link>https://thelotuslane.in/strips/2026-12-25.html</link>
+      <description>Losing a pet can leave a silence in your home that feels too big to explain. The love you gave — the food bowls, the routines, the spot on the floor — none of that was wasted. It was real, and it counted.</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://thelotuslane.in/strips/2026-12-25.html</guid>
+      <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-12-25.png" type="image/png" />
+    </item>
+    <item>
       <title>The IEP Meeting Was in English and My Son Can't Speak and I Just Kept Nodding</title>
       <link>https://thelotuslane.in/strips/2026-12-23.html</link>
       <description>Parenting a child with special needs can make you feel like you are always falling short — not knowing enough, not saying the right things, not being two people at once. But showing up fully, even when you are lost, is not a failure of love. It is what love actually looks like in the hard moments.</description>
@@ -397,14 +405,6 @@
       <pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://thelotuslane.in/strips/2026-09-02.html</guid>
       <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-09-02.png" type="image/png" />
-    </item>
-    <item>
-      <title>I Was Surrounded by People All Evening and I've Never Felt More Alone</title>
-      <link>https://thelotuslane.in/strips/2026-08-31.html</link>
-      <description>Feeling lonely in a crowd doesn't mean something is wrong with you — it usually means you want something more real than small talk. That longing is actually the beginning of finding it.</description>
-      <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://thelotuslane.in/strips/2026-08-31.html</guid>
-      <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-08-31.png" type="image/png" />
     </item>
   </channel>
 </rss>
