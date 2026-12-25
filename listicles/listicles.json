@@ -10246,5 +10246,44 @@
       "anger-you-cant-control",
       "how-to-forgive"
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "title": "Tired of Feeling Helpless About the World? 5 Truths About the Peace You Can Actually Build",
+    "theme": "peace",
+    "theme_name": "Peace",
+    "image": "listicles/2026-12-25.png",
+    "items": [
+      {
+        "quote": "A person who can build peace within their own heart can contribute to building peace in the world.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "The calm you work to create inside yourself on a hard day is a real and direct contribution to a less hostile world."
+      },
+      {
+        "quote": "The most powerful force for peace is not a government, not an army, not a treaty. It is the awakened awareness of individual human beings.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "Every time you choose awareness over reaction, you are exercising a kind of power that no institution or policy can replicate."
+      },
+      {
+        "quote": "The people - the ordinary citizens of the world - are the true protagonists of peace. Not politicians, not leaders, but everyday people with the courage to connect.",
+        "source": "For Today and Tomorrow",
+        "explanation": "Your willingness to reach across a divide - at work, in your family, with a stranger - is the exact thing the world is waiting for."
+      },
+      {
+        "quote": "As long as we continue to demonize others, peace will remain a dream. Peace begins the moment we recognize the humanity in every person.",
+        "source": "For Today and Tomorrow",
+        "explanation": "The next time someone frustrates or angers you, seeing them as a full human being - not a villain - is where real change starts."
+      },
+      {
+        "quote": "There is no enemy in Buddhism. There is only delusion to be overcome. When we see others as enemies, we have already lost the battle for peace.",
+        "source": "The New Human Revolution, Vol. 6",
+        "explanation": "The anger you feel toward someone who hurt you may be the very thing keeping you from the peace you are desperate to find."
+      }
+    ],
+    "struggles": [
+      "anger-you-cant-control",
+      "how-to-forgive",
+      "loneliness-despite-everything"
+    ]
   }
 ]
