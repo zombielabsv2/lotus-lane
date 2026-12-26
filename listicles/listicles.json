@@ -10285,5 +10285,44 @@
       "how-to-forgive",
       "loneliness-despite-everything"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "Rethinking Why You Went to School - 5 Truths About What Education Was Actually Supposed to Give You",
+    "theme": "education",
+    "theme_name": "Education",
+    "image": "listicles/2026-12-26.png",
+    "items": [
+      {
+        "quote": "Education is not the filling of a pail, but the lighting of a fire. The purpose of education is to cultivate the wisdom and compassion to create value in any situation.",
+        "source": "Soka Education",
+        "explanation": "Real education is not about collecting information - it is about becoming someone who can find solutions and meaning even in the hardest moments."
+      },
+      {
+        "quote": "A truly educated person is not someone who has memorized facts, but someone who can think critically, feel compassionately, and act courageously.",
+        "source": "Discussions on Youth",
+        "explanation": "If your schooling taught you what to think but never how to care or how to act, then the most important lessons were left out entirely."
+      },
+      {
+        "quote": "Education that does not teach people how to live, how to face suffering, and how to create meaning - such education is incomplete.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "No grade or diploma prepares you for grief, failure, or loss - and that gap is exactly why so many of us feel unequipped for real life."
+      },
+      {
+        "quote": "A person who has learned to think for themselves - that is the greatest product of education.",
+        "source": "Discussions on Youth",
+        "explanation": "When you stop waiting for someone else to hand you the answers and trust your own reasoning, that is when your education finally becomes yours."
+      },
+      {
+        "quote": "The goal of education should be the happiness of the learner. Any system of education that does not lead to happiness has failed.",
+        "source": "Soka Education",
+        "explanation": "If what you learned made you more anxious, more competitive, and less yourself, it is worth asking what the whole thing was actually for."
+      }
+    ],
+    "struggles": [
+      "feeling-like-a-failure",
+      "overcoming-imposter-syndrome",
+      "starting-over"
+    ]
   }
 ]
