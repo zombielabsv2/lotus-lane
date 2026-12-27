@@ -10324,5 +10324,44 @@
       "overcoming-imposter-syndrome",
       "starting-over"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Nobody Taught You How to Help Someone Who's Hurting - 5 Truths About Real Compassion",
+    "theme": "compassion",
+    "theme_name": "Compassion",
+    "image": "listicles/2026-12-27.png",
+    "items": [
+      {
+        "quote": "A single warm word can give someone the courage to go on living. Never underestimate the power of your compassion.",
+        "source": "For Today and Tomorrow",
+        "explanation": "When you feel helpless around someone who is struggling, remember that one honest, caring sentence from you can change everything for them."
+      },
+      {
+        "quote": "Compassion is not about feeling pity for others. It is about sharing their suffering and working together to overcome it.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "Real support is not standing above someone in their pain - it is sitting beside them and refusing to let them face it alone."
+      },
+      {
+        "quote": "True compassion is not soft or weak. It takes great strength to truly care about others, to shoulder their pain.",
+        "source": "Discussions on Youth",
+        "explanation": "Choosing to stay present for someone who is suffering, when it would be easier to look away, is one of the hardest and bravest things a person can do."
+      },
+      {
+        "quote": "Genuine compassion means not only sharing another's suffering, but also helping them to realize their own strength.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "The deepest way to support someone is not to carry them, but to remind them - through your belief in them - that they are capable of standing again."
+      },
+      {
+        "quote": "Buddhism teaches that compassion without wisdom is sentimentality, and wisdom without compassion is cold and heartless. We need both.",
+        "source": "Discussions on Youth",
+        "explanation": "Caring about someone and knowing how to actually help them are two different skills, and growing both is what turns good intentions into real change."
+      }
+    ],
+    "struggles": [
+      "caregiver-burden",
+      "loneliness-despite-everything",
+      "how-to-forgive"
+    ]
   }
 ]
