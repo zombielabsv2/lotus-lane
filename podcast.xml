@@ -24,8 +24,22 @@
     <itunes:category text="Religion &amp; Spirituality">
       <itunes:category text="Buddhism" />
     </itunes:category>
-    <pubDate>Fri, 25 Dec 2026 05:36:25 +0000</pubDate>
-    <lastBuildDate>Fri, 25 Dec 2026 05:36:25 +0000</lastBuildDate>
+    <pubDate>Mon, 28 Dec 2026 05:36:35 +0000</pubDate>
+    <lastBuildDate>Mon, 28 Dec 2026 05:36:35 +0000</lastBuildDate>
+    <item>
+      <title>Living With an Unpredictable Illness</title>
+      <link>https://thelotuslane.in/wisdom/living-with-an-unpredictable-illness.html</link>
+      <guid isPermaLink="false">https://storage.googleapis.com/lotus-lane-podcast/living-with-an-unpredictable-illness.mp3</guid>
+      <pubDate>Mon, 28 Dec 2026 05:36:34 +0000</pubDate>
+      <description>You know that feeling when you wake up and spend the first few seconds of consciousness doing a quiet body inventory - scanning for where the pain is today...</description>
+      <itunes:summary>You know that feeling when you wake up and spend the first few seconds of consciousness doing a quiet body inventory - scanning for where the pain is today...</itunes:summary>
+      <itunes:author>The Lotus Lane</itunes:author>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>9:21</itunes:duration>
+      <itunes:episode>136</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://storage.googleapis.com/lotus-lane-podcast/living-with-an-unpredictable-illness.mp3" length="8969865" type="audio/mpeg" />
+    </item>
     <item>
       <title>When Everyone Seems Richer Than You</title>
       <link>https://thelotuslane.in/wisdom/lifestyle-envy.html</link>
