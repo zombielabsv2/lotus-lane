@@ -10402,5 +10402,44 @@
       "burnout-recovery",
       "comparison-trap"
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "title": "Drowning in Darkness and Losing Faith It Will Ever End? 5 Truths About Hope That Will Carry You Through",
+    "theme": "hope",
+    "theme_name": "Hope",
+    "image": "listicles/2026-12-29.png",
+    "items": [
+      {
+        "quote": "Winter always turns to spring. Never, from ancient times on, has anyone heard or seen of winter turning back to autumn.",
+        "source": "The Writings of Nichiren Daishonin (referenced in guidance)",
+        "explanation": "When your life feels frozen and stuck, this ancient truth reminds you that darkness moving forward is the only direction it knows."
+      },
+      {
+        "quote": "Hope is not a matter of ability; it is a matter of decision.",
+        "source": "Discussions on Youth",
+        "explanation": "You don't have to earn the right to feel hopeful - you simply have to choose it, even on the days it feels impossible."
+      },
+      {
+        "quote": "No matter how hopeless or bleak things appear, the moment you resolve to never give up, every nerve and fiber in your being will orient itself toward your success.",
+        "source": "Faith Into Action",
+        "explanation": "That single decision to keep going - made quietly at your lowest point - is enough to shift everything inside you toward recovery."
+      },
+      {
+        "quote": "No one can make you feel hopeless unless you allow them to. Hope resides in the heart. It is something you create.",
+        "source": "Discussions on Youth",
+        "explanation": "When circumstances or other people have stripped away everything else, your hope is the one thing they cannot take without your permission."
+      },
+      {
+        "quote": "Each morning we are born again. What we do today is what matters most.",
+        "source": "For Today and Tomorrow",
+        "explanation": "No matter how badly yesterday went, today is a clean slate that belongs entirely to you and what you choose to do with it."
+      }
+    ],
+    "struggles": [
+      "depression-fog",
+      "anxiety-insomnia",
+      "starting-over"
+    ]
   }
 ]
