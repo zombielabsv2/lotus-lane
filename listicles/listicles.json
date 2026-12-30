@@ -10441,5 +10441,44 @@
       "anxiety-insomnia",
       "starting-over"
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Frozen by Fear and Telling Yourself You're Just Not Brave Enough? Read This",
+    "theme": "courage",
+    "theme_name": "Courage",
+    "image": "listicles/2026-12-30.png",
+    "items": [
+      {
+        "quote": "Courage is not the absence of fear. Courage is feeling fear, recognizing fear, and still taking action.",
+        "source": "Discussions on Youth",
+        "explanation": "You don't have to stop being scared - you just have to move your feet anyway, even when your heart is pounding."
+      },
+      {
+        "quote": "Be the kind of person who, when your feet hit the floor in the morning, makes the devil say, 'Oh no, they're up!'",
+        "source": "Youth and the Writings of Nichiren Daishonin",
+        "explanation": "Every morning you choose to show up fully - to work, to your family, to your goals - is an act of quiet defiance against everything trying to hold you back."
+      },
+      {
+        "quote": "No matter what happens, I will not be defeated. I will not run away. I will not complain. I will not be negative. I will keep advancing.",
+        "source": "The New Human Revolution, Vol. 1",
+        "explanation": "When life keeps hitting you and you don't know what else to do, this single declaration repeated daily can rebuild your backbone one word at a time."
+      },
+      {
+        "quote": "The true hero is one who conquers his own anger and hatred.",
+        "source": "For Today and Tomorrow",
+        "explanation": "The hardest battle you'll ever fight isn't with your boss or your circumstances - it's with the bitterness that slowly builds inside you when things go wrong."
+      },
+      {
+        "quote": "A great human revolution in just a single individual will help achieve a change in the destiny of a nation and, further, will enable a change in the destiny of all humankind.",
+        "source": "The Human Revolution",
+        "explanation": "When you feel like your personal struggles don't matter, remember that every person who chose to be better instead of bitter has quietly changed the world around them."
+      }
+    ],
+    "struggles": [
+      "anxiety-insomnia",
+      "feeling-like-a-failure",
+      "burnout-recovery"
+    ]
   }
 ]
