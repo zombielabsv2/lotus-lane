@@ -3683,5 +3683,24 @@
     "category": "finances",
     "topic": "financial comparison",
     "characters": []
+  },
+  {
+    "date": "2026-12-30",
+    "title": "I Showered, Got Dressed, and That Was Literally Everything I Had",
+    "image": "https://zombielabsv2.github.io/lotus-lane-assets/2026-12-30.png",
+    "message": "Depression fog does not mean you are broken or falling behind — sometimes the smallest act, just showing up to your own life for ten minutes, is exactly where change begins.",
+    "quote": "A great human revolution in just a single individual will help achieve a change in the destiny of a nation and, further, will enable a change in the destiny of all humankind.",
+    "source": "Daisaku Ikeda, The Human Revolution (Foreword)",
+    "tags": [
+      "health",
+      "mental-health",
+      "depression"
+    ],
+    "category": "health",
+    "topic": "depression fog",
+    "characters": [
+      "sudha",
+      "meera"
+    ]
   }
 ]
