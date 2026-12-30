@@ -24,8 +24,22 @@
     <itunes:category text="Religion &amp; Spirituality">
       <itunes:category text="Buddhism" />
     </itunes:category>
-    <pubDate>Mon, 28 Dec 2026 05:36:35 +0000</pubDate>
-    <lastBuildDate>Mon, 28 Dec 2026 05:36:35 +0000</lastBuildDate>
+    <pubDate>Wed, 30 Dec 2026 05:35:54 +0000</pubDate>
+    <lastBuildDate>Wed, 30 Dec 2026 05:35:54 +0000</lastBuildDate>
+    <item>
+      <title>Living Without a Financial Safety Net</title>
+      <link>https://thelotuslane.in/wisdom/living-without-a-safety-net.html</link>
+      <guid isPermaLink="false">https://storage.googleapis.com/lotus-lane-podcast/living-without-a-safety-net.mp3</guid>
+      <pubDate>Wed, 30 Dec 2026 05:35:53 +0000</pubDate>
+      <description>You know that feeling when something breaks - the car, the washing machine, a tooth - and your very first thought is not about fixing it but about whether...</description>
+      <itunes:summary>You know that feeling when something breaks - the car, the washing machine, a tooth - and your very first thought is not about fixing it but about whether...</itunes:summary>
+      <itunes:author>The Lotus Lane</itunes:author>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>8:50</itunes:duration>
+      <itunes:episode>137</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://storage.googleapis.com/lotus-lane-podcast/living-without-a-safety-net.mp3" length="8483778" type="audio/mpeg" />
+    </item>
     <item>
       <title>Living With an Unpredictable Illness</title>
       <link>https://thelotuslane.in/wisdom/living-with-an-unpredictable-illness.html</link>
