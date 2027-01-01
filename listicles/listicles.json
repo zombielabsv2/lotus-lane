@@ -10519,5 +10519,44 @@
       "starting-over",
       "burnout-recovery"
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Praying and Getting Nothing Back? 5 Truths About How Faith Actually Works",
+    "theme": "prayer-faith",
+    "theme_name": "Prayer & Faith",
+    "image": "listicles/2027-01-01.png",
+    "items": [
+      {
+        "quote": "Prayer is the courage to persevere. It is the struggle to overcome our own weakness and lack of confidence in ourselves.",
+        "source": "For Today and Tomorrow",
+        "explanation": "When you feel too broken to keep going, prayer is not passive - it is the act of fighting your own doubt one breath at a time."
+      },
+      {
+        "quote": "A powerful prayer - one that is the roar of a lion - can change anything, any situation, no matter how difficult or seemingly impossible.",
+        "source": "The New Human Revolution, Vol. 3",
+        "explanation": "That problem you have been circling for months is not too big - the real question is whether you are praying like you actually believe it can shift."
+      },
+      {
+        "quote": "Buddhism teaches that prayer without action is just wishful thinking, and action without prayer lacks the power to break through fundamental darkness.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "You need both - chanting without effort keeps you stuck, and hustling without inner conviction wears you down before you ever break through."
+      },
+      {
+        "quote": "Do not let your prayer become a mere formality. Infuse it with your deepest desires and your sincerest determination.",
+        "source": "For Today and Tomorrow",
+        "explanation": "Going through the motions every morning will not move anything - what changes your life is showing up to prayer with the thing you actually want and the guts to mean it."
+      },
+      {
+        "quote": "The purpose of faith is to become happy - not to become a slave to rigid rules or formalities.",
+        "source": "The Wisdom for Creating Happiness and Peace",
+        "explanation": "If your spiritual practice is making you feel guilty or small instead of alive and free, it is worth asking whether you are serving your faith or your fear."
+      }
+    ],
+    "struggles": [
+      "anxiety-insomnia",
+      "feeling-like-a-failure",
+      "depression-fog"
+    ]
   }
 ]
