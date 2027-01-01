@@ -24,8 +24,22 @@
     <itunes:category text="Religion &amp; Spirituality">
       <itunes:category text="Buddhism" />
     </itunes:category>
-    <pubDate>Wed, 30 Dec 2026 05:35:54 +0000</pubDate>
-    <lastBuildDate>Wed, 30 Dec 2026 05:35:54 +0000</lastBuildDate>
+    <pubDate>Fri, 01 Jan 2027 05:36:09 +0000</pubDate>
+    <lastBuildDate>Fri, 01 Jan 2027 05:36:09 +0000</lastBuildDate>
+    <item>
+      <title>Feeling Lonely Inside Your Marriage</title>
+      <link>https://thelotuslane.in/wisdom/lonely-in-marriage.html</link>
+      <guid isPermaLink="false">https://storage.googleapis.com/lotus-lane-podcast/lonely-in-marriage.mp3</guid>
+      <pubDate>Fri, 01 Jan 2027 05:36:09 +0000</pubDate>
+      <description>You know that feeling when you're lying next to someone you love, in a bed you share, in a home you built together, and you have never felt more alone in your life?</description>
+      <itunes:summary>You know that feeling when you're lying next to someone you love, in a bed you share, in a home you built together, and you have never felt more alone in your life?</itunes:summary>
+      <itunes:author>The Lotus Lane</itunes:author>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>7:29</itunes:duration>
+      <itunes:episode>138</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://storage.googleapis.com/lotus-lane-podcast/lonely-in-marriage.mp3" length="7188105" type="audio/mpeg" />
+    </item>
     <item>
       <title>Living Without a Financial Safety Net</title>
       <link>https://thelotuslane.in/wisdom/living-without-a-safety-net.html</link>
