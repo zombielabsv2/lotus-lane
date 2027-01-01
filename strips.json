@@ -3702,5 +3702,25 @@
       "sudha",
       "meera"
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Everyone in the Room Seemed to Already Know What I Was Still Trying to Figure Out",
+    "image": "https://zombielabsv2.github.io/lotus-lane-assets/2027-01-01.png",
+    "message": "Feeling not enough is often an inside voice, not an outside fact — and the first step isn't silencing it, it's writing one sentence anyway.",
+    "quote": "It is not a question of your environment or those around you, but of your own heart.",
+    "source": "Daisaku Ikeda, For Today and Tomorrow",
+    "tags": [
+      "self-doubt",
+      "imposter-syndrome",
+      "perfectionism"
+    ],
+    "category": "self-doubt",
+    "topic": "feeling not enough",
+    "characters": [
+      "meera",
+      "vikram",
+      "sudha"
+    ]
   }
 ]

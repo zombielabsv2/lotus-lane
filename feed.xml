@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://thelotuslane.in/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Everyone in the Room Seemed to Already Know What I Was Still Trying to Figure Out</title>
+      <link>https://thelotuslane.in/strips/2027-01-01.html</link>
+      <description>Feeling not enough is often an inside voice, not an outside fact — and the first step isn't silencing it, it's writing one sentence anyway.</description>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://thelotuslane.in/strips/2027-01-01.html</guid>
+      <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2027-01-01.png" type="image/png" />
+    </item>
+    <item>
       <title>I Showered, Got Dressed, and That Was Literally Everything I Had</title>
       <link>https://thelotuslane.in/strips/2026-12-30.html</link>
       <description>Depression fog does not mean you are broken or falling behind — sometimes the smallest act, just showing up to your own life for ten minutes, is exactly where change begins.</description>
@@ -397,14 +405,6 @@
       <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://thelotuslane.in/strips/2026-09-09.html</guid>
       <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-09-09.png" type="image/png" />
-    </item>
-    <item>
-      <title>Everyone Got Funded, Promoted, or Engaged This Month and I Just Replaced a Broken Belt in My Machine</title>
-      <link>https://thelotuslane.in/strips/2026-09-07.html</link>
-      <description>When everyone around you seems to be winning, the real question is whether you kept going on your own path — because the battles nobody applauds are often the ones that matter most.</description>
-      <pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://thelotuslane.in/strips/2026-09-07.html</guid>
-      <enclosure url="https://zombielabsv2.github.io/lotus-lane-assets/2026-09-07.png" type="image/png" />
     </item>
   </channel>
 </rss>
